@@ -1,0 +1,6 @@
+{
+  "name": "Aura Portfolio",
+  "description": "An interactive 3D portfolio and secure supervisor administration panel integrating Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

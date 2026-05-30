@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Portfolio Project",
+      "description": "Represents a displayed work of the operator's portfolio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["3D & Interactive", "Artificial Intelligence", "Web Applications"] },
+        "tags": { "type": "array" },
+        "image": { "type": "string" },
+        "liveUrl": { "type": "string" },
+        "githubUrl": { "type": "string" },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["id", "title", "description", "category", "tags", "image", "featured"]
+    },
+    "ContactMessage": {
+      "title": "Client Message Inquiries",
+      "description": "Represents a message submitted securely via the public visual deck.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "status": { "type": "string", "enum": ["unread", "read"] }
+      },
+      "required": ["id", "name", "email", "subject", "message", "createdAt", "status"]
+    },
+    "SystemLog": {
+      "title": "Security Journal Log",
+      "description": "Immutable security logging record on project mutation updates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "integer" },
+        "action": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "action", "userEmail"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Collection of curated works displayed in the portfolio timeline. Read public, write admin only."
+    },
+    "/messages/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "Collection of secure contact messages. Create public, read/update admin only."
+    },
+    "/logs/{logId}": {
+      "schema": "SystemLog",
+      "description": "Chronological system logging. Create admin only, read admin only."
+    }
+  }
+}
